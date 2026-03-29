@@ -1,4 +1,5 @@
-var countDownDate = new Date("Feb 16, 2026 15:10:00").getTime();
+// العداد التنازلي
+var countDownDate = new Date("Feb 23, 2026 15:20:00").getTime();
 
 var x = setInterval(function() {
 
@@ -33,17 +34,23 @@ const modalElement = document.getElementById("Modal");
 
 if (win && loader && modalElement) {
 
+  // ربط المودال بـ Bootstrap
   var myModal = new bootstrap.Modal(modalElement, {
       keyboard: false
   });
 
   win.addEventListener('click', function(){
-
+      // إظهار دائرة التحميل
       loader.style.display = "flex"; 
 
       setTimeout(function(){
+          // إخفاء دائرة التحميل
           loader.style.display = "none";  
+          
+          // إظهار النافذة المنبثقة
           myModal.show(); 
+          
+          // ملاحظة: الألعاب النارية ستعمل تلقائياً لأننا أضفنا سكريبت "shown.bs.modal" في ملف index.php
       }, 3000);
 
   });

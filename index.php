@@ -22,7 +22,7 @@ include './inc/db_close.php';
 
         <ul class="list-group list-group-flush">
 
-<li class="list-group-item">السحب سيكون قبل رمضان في يوم الاثنين ٢٨ شعبان </li>
+<li class="list-group-item">السحب سيكون قبل رمضان في يوم الاثنين 6 رمضان </li>
 <li class="list-group-item">للسعودين والمقيمين بالسعودية فقط </li>
 <li class="list-group-item">يجب التاكد من كتابة البريد بالشكل الصحيح لانه وسيلة التواصل الوحيدة </li>
 <li class="list-group-item"> لايمكن اختيار مبلغ مالي بدل الجائزة</li>
@@ -42,19 +42,19 @@ include './inc/db_close.php';
 
     <div class="mb-3">
         <label for="firstName" class="form-label">الاسم الاول</label>
-        <input type="text" name="firstname" class="form-control" id="fisrtName" value="<?php echo $firstName ?>">
+        <input type="text" name="firstname" class="form-control" id="fisrtName" value="<?php echo htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-text error"><?php echo $errors['firstNameError'] ?></div>
     </div>
 
     <div class="mb-3">
         <label for="lastName" class="form-label">الاسم الاخير </label>
-        <input type="text" name="lastname" class="form-control" id="lastName" value="<?php echo $lastName ?>">
+        <input type="text" name="lastname" class="form-control" id="lastName" value="<?php echo htmlspecialchars($lastName, ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-text error"><?php echo $errors['lastNameError'] ?></div>
     </div>
 
     <div class="mb-3">
         <label for="email"class="form-label">البريد الالكتروني</label>
-        <input type="text" name="email" class="form-control" id="email" value="<?php echo $email ?>">
+        <input type="text" name="email" class="form-control" id="email" value="<?php echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-text error"><?php echo $errors['emailError'] ?></div>
     </div>
 
@@ -101,22 +101,21 @@ include './inc/db_close.php';
 
 
 
-<!--
-
-<div id="cards" class="row mb-5 pb-5">
-
-
-   
-        <div class="col-sm-6">  
-            <div class="card my-2 bg-light">
-                <div class="card-body">
-                    <h5 class="card-title"></h5>
-                    <p class="card-text"><?php echo htmlspecialchars($user['email']); ?></p>
-                </div>
-            </div>
-        </div>
-       
-    </div> -->
-
-
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var myModalEl = document.getElementById('Modal');
+    if (myModalEl) {
+        // هذا الأمر يستمع لحدث "فتح المودال"، وبمجرد أن يفتح يطلق الألعاب النارية
+        myModalEl.addEventListener('shown.bs.modal', function (event) {
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 },
+                zIndex: 1055 // لضمان ظهورها فوق المودال
+            });
+        });
+    }
+});
+</script>
 <?php include_once './parts/footer.php' ?>

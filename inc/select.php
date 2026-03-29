@@ -1,7 +1,11 @@
 <?php
 
-$sql = ' SELECT * from users ORDER BY RAND() limit 1  ';
-$result =  mysqli_query($conn, $sql);
-$users = mysqli_fetch_all($result, MYSQLI_ASSOC);
+$users = [];
+$sql = 'SELECT firstName, lastName FROM users ORDER BY RAND() LIMIT 1';
+$result = mysqli_query($conn, $sql);
+
+if ($result instanceof mysqli_result) {
+    $users = mysqli_fetch_all($result, MYSQLI_ASSOC);
+}
 
 ?>
