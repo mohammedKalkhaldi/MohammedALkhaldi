@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>محمد الخالدي</title>
+</head>
+<body>
+
+<div class="position-relative overflow-hidden p-3 p-md-5 m-md-3 text-center bg-light">
+    <div class="col-md-5 p-lg-5 mx-auto">
+        <img src="imags/ramdan.jpeg" alt="مسابقة رمضان">
+        <h1 class="display-4 fw-normal">مسابقة رمضان مع محمد الخالدي</h1>
+        <p class="lead fw-normal">جوائز المسابقة قيمة</p>
+        <p class="lead fw-normal">سيتم السحب بعد :</p>
+        <h3 id="countdown">للدخول في السحب يرجى اتباع ما يلي</h3>
+
+        <div class="container">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">السحب سيكون قبل رمضان في يوم الاثنين ٢٨ شعبان</li>
+                <li class="list-group-item">للسعودين والمقيمين بالسعودية فقط</li>
+                <li class="list-group-item">يجب التاكد من كتابة البريد بالشكل الصحيح لانه وسيلة التواصل الوحيدة</li>
+                <li class="list-group-item">لايمكن اختيار مبلغ مالي بدل الجائزة</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="position-relative text-center">
+    <div class="col-md-5 p-lg-5 mx-auto my-5">
+        <form id="contest-form" novalidate>
+            <h3>الرجاء ادخل معلوماتك</h3>
+
+            <div class="mb-3">
+                <label for="firstName" class="form-label">الاسم الاول</label>
+                <input type="text" name="firstname" class="form-control" id="firstName">
+                <div class="form-text error" id="firstNameError"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="lastName" class="form-label">الاسم الاخير</label>
+                <input type="text" name="lastname" class="form-control" id="lastName">
+                <div class="form-text error" id="lastNameError"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">البريد الالكتروني</label>
+                <input type="email" name="email" class="form-control" id="email">
+                <div class="form-text error" id="emailError"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">ارسال المعلومات</button>
+            <div id="formSuccess" class="alert alert-success mt-3 d-none" role="alert">
+                تم حفظ المشاركة على هذا المتصفح بنجاح.
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="page-loader" style="display:none;">
+    <div class="spinner"></div>
+</div>
+
+<div class="d-grid gpa-2 col-6 mx-auto my-5">
+    <button type="button" id="winner" class="btn btn-primary">
+        اختيار الرابح
+    </button>
+</div>
+
+<div class="modal fade" id="Modal" tabindex="-1" aria-labelledby="Modallabeal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="Modallabeal">الرابح في المسابقة</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <h1 class="display-3 modal-title" id="demoModalLabel">لا يوجد مشاركون حتى الآن</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./js/loader.js"></script>
+<script src="./js/script.js"></script>
+
+</body>
+</html>
