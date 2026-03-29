@@ -1,0 +1,48 @@
+#countdown {
+    color:   rgb(11, 225, 18);
+    padding: 10px ;
+}
+
+
+
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: #091020ec; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+}
+
+
+#page-loader .spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255, 255, 255, 0.681);
+  border-top-color: #38bdf8; 
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+#page-loader.hide {
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s ease;
+}
+
+
+.list-group-item{
+    background: transparent;
+}
+
+img{
+    max-width: 100%;
+}
